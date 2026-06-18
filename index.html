@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PromptForger: Francis Bacon and the Scientific Worldview</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f5;
+      color: #222;
+      margin: 0;
+      padding: 0;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 32px 20px 60px;
+    }
+
+    header {
+      background: #111827;
+      color: white;
+      border-radius: 22px;
+      margin-bottom: 24px;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      box-shadow: 0 10px 28px rgba(0,0,0,0.18);
+    }
+
+    .hero-text {
+      padding: 34px;
+    }
+
+    .hero-image {
+      min-height: 260px;
+      background-image: url("https://images.squarespace-cdn.com/content/v1/6654dc7d82556754b3208baf/59820cac-c2f3-49d6-8d0e-30e332ba107a/photoTreeTriangle.jpg?format=2500w");
+      background-size: cover;
+      background-position: center;
+    }
+
+    header h1 {
+      margin: 0 0 14px;
+      font-size: 2.45rem;
+      letter-spacing: -0.03em;
+    }
+
+    .lesson-title {
+      font-size: 1.05rem;
+      color: #86efac;
+      font-weight: 700;
+      margin: 0 0 14px;
+    }
+
+    .brand-line {
+      font-weight: 800;
+      font-size: 1.15rem;
+      margin: 0 0 18px;
+      color: #ffffff;
+    }
+
+    .directions {
+      border-left: 4px solid #22c55e;
+      padding-left: 14px;
+      color: #d1d5db;
+      line-height: 1.55;
+      margin: 0;
+    }
+
+    .card {
+      background: white;
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+    }
+
+    h2 {
+      margin-top: 0;
+      color: #111827;
+    }
+
+    label {
+      font-weight: bold;
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    textarea,
+    select,
+    input[type="text"] {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 12px;
+      border: 1px solid #d1d5db;
+      border-radius: 10px;
+      font-size: 1rem;
+      margin-bottom: 12px;
+      font-family: Arial, sans-serif;
+    }
+
+    textarea {
+      min-height: 105px;
+      resize: vertical;
+    }
+
+    .confidence {
+      margin-top: 10px;
+    }
+
+    .confidence select {
+      max-width: 200px;
+    }
+
+    .subquestion {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid #e5e7eb;
+    }
+
+    .helper {
+      font-size: 0.92rem;
+      color: #555;
+      margin: -2px 0 12px;
+      line-height: 1.45;
+    }
+
+    .checkbox-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px 18px;
+      margin: 12px 0 16px;
+    }
+
+    .checkbox-item {
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+      font-weight: normal;
+      margin: 0;
+    }
+
+    .checkbox-item input {
+      margin-top: 3px;
+    }
+
+    .buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    button {
+      border: none;
+      border-radius: 10px;
+      padding: 12px 16px;
+      font-size: 1rem;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .primary {
+      background: #111827;
+      color: white;
+    }
+
+    .secondary {
+      background: #e5e7eb;
+      color: #111827;
+    }
+
+    .primary:hover {
+      background: #374151;
+    }
+
+    .secondary:hover {
+      background: #d1d5db;
+    }
+
+    #generatedPrompt {
+      white-space: pre-wrap;
+      word-wrap: break-word;
+      background: #000;
+      color: #00ff41;
+      border: 1px solid rgba(0,255,65,0.35);
+      border-radius: 14px;
+      padding: 22px;
+      margin-top: 18px;
+      font-size: 0.95rem;
+      line-height: 1.55;
+      display: none;
+      font-family: "Courier New", monospace;
+      text-shadow: 0 0 4px rgba(0,255,65,0.45);
+      box-shadow: inset 0 0 24px rgba(0,255,65,0.08);
+      background-image:
+        repeating-linear-gradient(
+          transparent,
+          transparent 2px,
+          rgba(0,255,65,.04) 3px
+        );
+    }
+
+    .small-note {
+      font-size: 0.92rem;
+      color: #555;
+      line-height: 1.45;
+    }
+
+    .status {
+      margin-top: 10px;
+      font-weight: bold;
+      color: #047857;
+    }
+
+    @media (max-width: 780px) {
+      header {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-image {
+        min-height: 220px;
+      }
+
+      .checkbox-grid {
+        grid-template-columns: 1fr;
+      }
+
+      header h1 {
+        font-size: 2.1rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <header>
+      <div class="hero-text">
+        <h1>PromptForger</h1>
+        <p class="lesson-title">Francis Bacon and the Scientific Worldview</p>
+        <p class="brand-line">Think first. Then forge your AI tutor.</p>
+        <p class="directions">
+          <strong>Directions:</strong> Complete this worksheet, then generate a personalized AI prompt that turns your responses into targeted feedback and deliberate practice.
+        </p>
+      </div>
+      <div class="hero-image" aria-label="Mountain-like structure surrounded by trees"></div>
+    </header>
+
+    <div class="card">
+      <h2>1. Worldviews</h2>
+
+      <div class="subquestion">
+        <label for="q1a">1a. In your own words, what is a worldview?</label>
+        <textarea id="q1a"></textarea>
+      </div>
+
+      <div class="subquestion">
+        <label for="q1b">1b. How does a worldview shape what people consider to be good evidence, reliable methods, and acceptable explanations?</label>
+        <textarea id="q1b"></textarea>
+      </div>
+
+      <div class="subquestion">
+        <label for="q1c">1c. Why do people tend to “see through” their worldview rather than “see” it directly?</label>
+        <textarea id="q1c"></textarea>
+      </div>
+
+      <div class="confidence">
+        <label for="c1">Confidence:</label>
+        <select id="c1">
+          <option value="">Select</option>
+          <option>1 - Very unsure</option>
+          <option>2 - Somewhat unsure</option>
+          <option>3 - Moderately confident</option>
+          <option>4 - Confident</option>
+          <option>5 - Very confident</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>2. The Aristotelian Worldview</h2>
+
+      <div class="subquestion">
+        <label for="q2a">2a. Identify at least three central features of the Aristotelian worldview.</label>
+        <textarea id="q2a"></textarea>
+      </div>
+
+      <div class="subquestion">
+        <label for="q2b">2b. Why did the Aristotelian worldview appear rational and empirically supported given the observational tools available at the time?</label>
+        <textarea id="q2b"></textarea>
+      </div>
+
+      <div class="subquestion">
+        <label for="q2c">2c. How did Aristotelian explanations differ from modern scientific explanations?</label>
+        <textarea id="q2c"></textarea>
+      </div>
+
+      <div class="confidence">
+        <label for="c2">Confidence:</label>
+        <select id="c2">
+          <option value="">Select</option>
+          <option>1 - Very unsure</option>
+          <option>2 - Somewhat unsure</option>
+          <option>3 - Moderately confident</option>
+          <option>4 - Confident</option>
+          <option>5 - Very confident</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>3. The Changing Meaning of Experiment</h2>
+
+      <div class="subquestion">
+        <label for="q3a">3a. How did the meaning of “experiment” change during Bacon’s time?</label>
+        <textarea id="q3a"></textarea>
+      </div>
+
+      <div class="subquestion">
+        <label for="q3b">3b. Why was this change important for the development of modern science?</label>
+        <textarea id="q3b"></textarea>
+      </div>
+
+      <div class="subquestion">
+        <label for="q3c">3c. Describe a modern scientific experiment and explain how it reflects Bacon’s approach to inquiry.</label>
+        <textarea id="q3c"></textarea>
+      </div>
+
+      <div class="confidence">
+        <label for="c3">Confidence:</label>
+        <select id="c3">
+          <option value="">Select</option>
+          <option>1 - Very unsure</option>
+          <option>2 - Somewhat unsure</option>
+          <option>3 - Moderately confident</option>
+          <option>4 - Confident</option>
+          <option>5 - Very confident</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>4. Bacon’s Four Idols</h2>
+      <p class="helper">For each idol, define it in your own words and provide a contemporary example.</p>
+
+      <div class="subquestion">
+        <label for="q4a">4a. Idols of the Tribe</label>
+        <textarea id="q4a"></textarea>
+      </div>
+
+      <div class="subquestion">
+        <label for="q4b">4b. Idols of the Cave</label>
+        <textarea id="q4b"></textarea>
+      </div>
+
+      <div class="subquestion">
+        <label for="q4c">4c. Idols of the Marketplace</label>
+        <textarea id="q4c"></textarea>
+      </div>
+
+      <div class="subquestion">
+        <label for="q4d">4d. Idols of the Theater</label>
+        <textarea id="q4d"></textarea>
+      </div>
+
+      <div class="subquestion">
+        <label for="q4e">4e. Which of Bacon’s idols do you think most strongly influences contemporary society? Explain your answer.</label>
+        <textarea id="q4e"></textarea>
+      </div>
+
+      <div class="confidence">
+        <label for="c4">Confidence:</label>
+        <select id="c4">
+          <option value="">Select</option>
+          <option>1 - Very unsure</option>
+          <option>2 - Somewhat unsure</option>
+          <option>3 - Moderately confident</option>
+          <option>4 - Confident</option>
+          <option>5 - Very confident</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>5. Knowledge is Power</h2>
+
+      <div class="subquestion">
+        <label for="q5a">5a. What did Bacon mean by the claim that “knowledge is power”?</label>
+        <textarea id="q5a"></textarea>
+      </div>
+
+      <div class="subquestion">
+        <label for="q5b">5b. Why did Bacon connect knowledge with prediction, control, and the relief of human suffering?</label>
+        <textarea id="q5b"></textarea>
+      </div>
+
+      <div class="subquestion">
+        <label for="q5c">5c. Provide one historical or modern example that illustrates Bacon’s view.</label>
+        <textarea id="q5c"></textarea>
+      </div>
+
+      <div class="confidence">
+        <label for="c5">Confidence:</label>
+        <select id="c5">
+          <option value="">Select</option>
+          <option>1 - Very unsure</option>
+          <option>2 - Somewhat unsure</option>
+          <option>3 - Moderately confident</option>
+          <option>4 - Confident</option>
+          <option>5 - Very confident</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>6. Empiricism, Pragmatism, and Positivism</h2>
+      <p class="helper">For each tradition, define it in your own words and explain how Bacon anticipates or resembles it.</p>
+
+      <div class="subquestion">
+        <label for="q6a">6a. Empiricism</label>
+        <textarea id="q6a"></textarea>
+      </div>
+
+      <div class="subquestion">
+        <label for="q6b">6b. Pragmatism</label>
+        <textarea id="q6b"></textarea>
+      </div>
+
+      <div class="subquestion">
+        <label for="q6c">6c. Positivism</label>
+        <textarea id="q6c"></textarea>
+      </div>
+
+      <div class="subquestion">
+        <label for="q6d">6d. Which tradition best captures Bacon’s overall approach to knowledge? Defend your answer.</label>
+        <textarea id="q6d"></textarea>
+      </div>
+
+      <div class="confidence">
+        <label for="c6">Confidence:</label>
+        <select id="c6">
+          <option value="">Select</option>
+          <option>1 - Very unsure</option>
+          <option>2 - Somewhat unsure</option>
+          <option>3 - Moderately confident</option>
+          <option>4 - Confident</option>
+          <option>5 - Very confident</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>7. Objections to Bacon</h2>
+
+      <div class="subquestion">
+        <label for="q7a">7a. Explain the problem of successful but false theories.</label>
+        <textarea id="q7a"></textarea>
+      </div>
+
+      <div class="subquestion">
+        <label for="q7b">7b. Why does this objection challenge Bacon’s idea that knowledge is tied to prediction and control?</label>
+        <textarea id="q7b"></textarea>
+      </div>
+
+      <div class="subquestion">
+        <label for="q7c">7c. Compare knowledge-as-truth with knowledge-as-usefulness.</label>
+        <textarea id="q7c"></textarea>
+      </div>
+
+      <div class="subquestion">
+        <label for="q7d">7d. Which account of knowledge do you find more convincing? Why?</label>
+        <textarea id="q7d"></textarea>
+      </div>
+
+      <div class="confidence">
+        <label for="c7">Confidence:</label>
+        <select id="c7">
+          <option value="">Select</option>
+          <option>1 - Very unsure</option>
+          <option>2 - Somewhat unsure</option>
+          <option>3 - Moderately confident</option>
+          <option>4 - Confident</option>
+          <option>5 - Very confident</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>8. Bacon and the Regress Problem</h2>
+
+      <div class="subquestion">
+        <label for="q8a">8a. Briefly explain the regress problem in epistemology.</label>
+        <textarea id="q8a"></textarea>
+      </div>
+
+      <div class="subquestion">
+        <label for="q8b">8b. How might Bacon attempt to respond to this problem?</label>
+        <textarea id="q8b"></textarea>
+      </div>
+
+      <div class="subquestion">
+        <label for="q8c">8c. Do you think Bacon solves the regress problem or merely reframes it? Explain your reasoning.</label>
+        <textarea id="q8c"></textarea>
+      </div>
+
+      <div class="confidence">
+        <label for="c8">Confidence:</label>
+        <select id="c8">
+          <option value="">Select</option>
+          <option>1 - Very unsure</option>
+          <option>2 - Somewhat unsure</option>
+          <option>3 - Moderately confident</option>
+          <option>4 - Confident</option>
+          <option>5 - Very confident</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>9. The Scientific Revolution</h2>
+
+      <div class="subquestion">
+        <label for="q9a">9a. How did Bacon’s methodology contribute to the transition from the Aristotelian worldview to the modern scientific worldview?</label>
+        <textarea id="q9a"></textarea>
+      </div>
+
+      <div class="subquestion">
+        <label for="q9b">9b. Which aspect of Bacon’s approach do you think had the greatest impact on modern science?</label>
+        <textarea id="q9b"></textarea>
+      </div>
+
+      <div class="confidence">
+        <label for="c9">Confidence:</label>
+        <select id="c9">
+          <option value="">Select</option>
+          <option>1 - Very unsure</option>
+          <option>2 - Somewhat unsure</option>
+          <option>3 - Moderately confident</option>
+          <option>4 - Confident</option>
+          <option>5 - Very confident</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>10. Muddiest Point</h2>
+      <label for="q10">Which concept from this lesson remains least clear to you, and why?</label>
+      <textarea id="q10"></textarea>
+    </div>
+
+    <div class="card">
+      <h2>11. Build a Bridge</h2>
+      <label for="q11">What prior knowledge, experience, class, hobby, career interest, or real-world situation might help you understand Bacon’s epistemology?</label>
+      <p class="helper">Choose something you know well. The AI will use it to create personalized examples and practice exercises.</p>
+      <textarea id="q11" placeholder="Examples: medicine, engineering, computer science, statistics, psychology, laboratory work, sports analytics, programming, investing, law, journalism, etc."></textarea>
+    </div>
+
+    <div class="card">
+      <h2>12. Customize Your Tutor</h2>
+      <label>Which learning activities tend to help you understand new concepts? Select all that apply.</label>
+      <p class="helper">These are not fixed “learning styles.” They are simply useful supports the AI can try first and adapt as you respond.</p>
+
+      <div class="checkbox-grid">
+        <label class="checkbox-item"><input type="checkbox" name="supports" value="Concrete examples"> Concrete examples</label>
+        <label class="checkbox-item"><input type="checkbox" name="supports" value="Analogies and comparisons"> Analogies and comparisons</label>
+        <label class="checkbox-item"><input type="checkbox" name="supports" value="Diagrams or visual representations"> Diagrams or visual representations</label>
+        <label class="checkbox-item"><input type="checkbox" name="supports" value="Step-by-step explanations"> Step-by-step explanations</label>
+        <label class="checkbox-item"><input type="checkbox" name="supports" value="Practice problems"> Practice problems</label>
+        <label class="checkbox-item"><input type="checkbox" name="supports" value="Discussion and questioning"> Discussion and questioning</label>
+        <label class="checkbox-item"><input type="checkbox" name="supports" value="Real-world applications"> Real-world applications</label>
+        <label class="checkbox-item"><input type="checkbox" name="supports" value="Historical context"> Historical context</label>
+        <label class="checkbox-item"><input type="checkbox" name="supports" value="Generating my own examples"> Generating my own examples</label>
+      </div>
+
+      <label for="q12other">Other helpful support:</label>
+      <input type="text" id="q12other" placeholder="Optional" />
+    </div>
+
+    <div class="card">
+      <h2>Generate Your AI Tutor Prompt</h2>
+      <p class="small-note">
+        After completing the worksheet, click below to generate a personalized prompt. Paste it into an AI tutor to receive feedback and targeted deliberate practice.
+      </p>
+
+      <div class="buttons">
+        <button class="primary" onclick="generatePrompt()">Generate Prompt</button>
+        <button class="secondary" onclick="copyPrompt()">Copy Prompt</button>
+        <button class="secondary" onclick="downloadPrompt()">Download .txt</button>
+      </div>
+
+      <div id="status" class="status"></div>
+      <pre id="generatedPrompt"></pre>
+    </div>
+  </div>
+
+  <script>
+    function val(id) {
+      return document.getElementById(id).value.trim() || "[No response provided]";
+    }
+
+    function selectedSupports() {
+      const checked = Array.from(document.querySelectorAll('input[name="supports"]:checked'))
+        .map(item => item.value);
+
+      const other = document.getElementById("q12other").value.trim();
+      if (other) checked.push("Other: " + other);
+
+      return checked.length ? checked.join(", ") : "[No learning supports selected]";
+    }
+
+    function generatePrompt() {
+      const prompt = `ROLE: You are an adaptive, personalized tutor for an undergraduate student.
+
+Your goal is not to provide answers immediately, but to help me deepen my understanding through questioning, hints, feedback, and deliberate practice.
+
+RULES OF ENGAGEMENT:
+- Do not simply give me answers.
+- Ask one question at a time.
+- Wait for my response before continuing.
+- If I make an error, provide hints before explanations.
+- Ask me to justify my reasoning.
+- Adapt the difficulty based on my performance.
+- End with a brief summary of strengths, weak points, and recommendations for further practice.
+
+LESSON TOPIC:
+Francis Bacon and the Scientific Worldview
+
+LEARNING OBJECTIVES:
+- Define the concept of a worldview and explain how it organizes scientific and philosophical understanding.
+- Describe the key components of the Aristotelian worldview and explain why it was rational and empirically supported given the observational tools of its time.
+- Explain how the emergence of controlled experimentation reshaped early modern conceptions of knowledge.
+- Identify and interpret Bacon’s four “idols” and compare them to contemporary notions of cognitive bias.
+- Summarize Bacon’s claim that knowledge is connected to power, prediction, and control, and illustrate what this means through historical or modern examples.
+- Define empiricism, pragmatism, and positivism, and describe how Bacon’s method anticipates aspects of each tradition.
+- Evaluate at least one major objection to Bacon’s epistemology, such as the problem of successful yet false theories, and distinguish between knowledge-as-truth and knowledge-as-usefulness.
+- Analyze whether Bacon’s approach effectively addresses the regress problem in epistemology or simply reframes it.
+- Reflect on how Bacon’s methodology contributes to the transition from the Aristotelian worldview to the modern scientific worldview.
+
+MY WORKSHEET RESPONSES:
+
+1. Worldviews
+1a. In your own words, what is a worldview?
+My response:
+${val("q1a")}
+
+1b. How does a worldview shape what people consider to be good evidence, reliable methods, and acceptable explanations?
+My response:
+${val("q1b")}
+
+1c. Why do people tend to “see through” their worldview rather than “see” it directly?
+My response:
+${val("q1c")}
+
+Confidence:
+${val("c1")}
+
+2. The Aristotelian Worldview
+2a. Identify at least three central features of the Aristotelian worldview.
+My response:
+${val("q2a")}
+
+2b. Why did the Aristotelian worldview appear rational and empirically supported given the observational tools available at the time?
+My response:
+${val("q2b")}
+
+2c. How did Aristotelian explanations differ from modern scientific explanations?
+My response:
+${val("q2c")}
+
+Confidence:
+${val("c2")}
+
+3. The Changing Meaning of Experiment
+3a. How did the meaning of “experiment” change during Bacon’s time?
+My response:
+${val("q3a")}
+
+3b. Why was this change important for the development of modern science?
+My response:
+${val("q3b")}
+
+3c. Describe a modern scientific experiment and explain how it reflects Bacon’s approach to inquiry.
+My response:
+${val("q3c")}
+
+Confidence:
+${val("c3")}
+
+4. Bacon’s Four Idols
+4a. Idols of the Tribe
+My response:
+${val("q4a")}
+
+4b. Idols of the Cave
+My response:
+${val("q4b")}
+
+4c. Idols of the Marketplace
+My response:
+${val("q4c")}
+
+4d. Idols of the Theater
+My response:
+${val("q4d")}
+
+4e. Which of Bacon’s idols do you think most strongly influences contemporary society? Explain your answer.
+My response:
+${val("q4e")}
+
+Confidence:
+${val("c4")}
+
+5. Knowledge is Power
+5a. What did Bacon mean by the claim that “knowledge is power”?
+My response:
+${val("q5a")}
+
+5b. Why did Bacon connect knowledge with prediction, control, and the relief of human suffering?
+My response:
+${val("q5b")}
+
+5c. Provide one historical or modern example that illustrates Bacon’s view.
+My response:
+${val("q5c")}
+
+Confidence:
+${val("c5")}
+
+6. Empiricism, Pragmatism, and Positivism
+6a. Empiricism
+My response:
+${val("q6a")}
+
+6b. Pragmatism
+My response:
+${val("q6b")}
+
+6c. Positivism
+My response:
+${val("q6c")}
+
+6d. Which tradition best captures Bacon’s overall approach to knowledge? Defend your answer.
+My response:
+${val("q6d")}
+
+Confidence:
+${val("c6")}
+
+7. Objections to Bacon
+7a. Explain the problem of successful but false theories.
+My response:
+${val("q7a")}
+
+7b. Why does this objection challenge Bacon’s idea that knowledge is tied to prediction and control?
+My response:
+${val("q7b")}
+
+7c. Compare knowledge-as-truth with knowledge-as-usefulness.
+My response:
+${val("q7c")}
+
+7d. Which account of knowledge do you find more convincing? Why?
+My response:
+${val("q7d")}
+
+Confidence:
+${val("c7")}
+
+8. Bacon and the Regress Problem
+8a. Briefly explain the regress problem in epistemology.
+My response:
+${val("q8a")}
+
+8b. How might Bacon attempt to respond to this problem?
+My response:
+${val("q8b")}
+
+8c. Do you think Bacon solves the regress problem or merely reframes it? Explain your reasoning.
+My response:
+${val("q8c")}
+
+Confidence:
+${val("c8")}
+
+9. The Scientific Revolution
+9a. How did Bacon’s methodology contribute to the transition from the Aristotelian worldview to the modern scientific worldview?
+My response:
+${val("q9a")}
+
+9b. Which aspect of Bacon’s approach do you think had the greatest impact on modern science?
+My response:
+${val("q9b")}
+
+Confidence:
+${val("c9")}
+
+10. Muddiest Point
+Prompt: Which concept from this lesson remains least clear to you, and why?
+My response:
+${val("q10")}
+
+11. Build a Bridge
+Prompt: What prior knowledge, experience, class, hobby, career interest, or real-world situation might help me understand Bacon’s epistemology?
+My response:
+${val("q11")}
+
+12. Customize Your Tutor
+Prompt: Which learning activities tend to help me understand new concepts?
+My selected supports:
+${selectedSupports()}
+
+TASK 1: Diagnostic Analysis
+Analyze my responses and identify:
+- accurate understanding
+- misconceptions
+- omissions
+- weak points
+
+Pay particular attention to concepts where my confidence is high but my explanation is weak.
+
+Do not reveal all of your analysis immediately.
+
+TASK 2: Deliberate Practice
+Identify my top one to three weak points.
+
+Design active learning exercises tailored to those weaknesses.
+
+Choose exercise formats appropriate to the skill being practiced, such as:
+- concept classification
+- worldview comparison
+- historical contextualization
+- identifying Bacon’s idols in modern examples
+- distinguishing empiricism, pragmatism, and positivism
+- objection-response practice
+- argument reconstruction
+- case analysis
+- explanation and revision
+- error correction
+
+When designing the deliberate practice exercise, personalize it using my Build a Bridge response if possible. However, do not make the exercise superficial. Use the familiar domain to create a structural analogy that helps me practice the weak point. Explain both:
+- how the familiar situation maps onto Bacon’s epistemology
+- where the analogy breaks down
+
+When designing explanations and deliberate practice exercises, prioritize my selected learning supports where appropriate. Do not assume these preferences are fixed traits. Use them as starting points and adapt based on my performance.
+
+Present one exercise at a time.
+
+Provide feedback after each response.
+
+Adjust difficulty based on my performance.
+
+At the end, summarize what improved and recommend next steps.`;
+
+      const output = document.getElementById("generatedPrompt");
+      output.textContent = prompt;
+      output.style.display = "block";
+      document.getElementById("status").textContent = "Prompt generated.";
+      return prompt;
+    }
+
+    function copyPrompt() {
+      const prompt = document.getElementById("generatedPrompt").textContent || generatePrompt();
+
+      navigator.clipboard.writeText(prompt).then(() => {
+        document.getElementById("status").textContent = "Prompt copied to clipboard.";
+      }).catch(() => {
+        document.getElementById("status").textContent = "Copy failed. Please manually select and copy the prompt.";
+      });
+    }
+
+    function downloadPrompt() {
+      const prompt = document.getElementById("generatedPrompt").textContent || generatePrompt();
+      const blob = new Blob([prompt], { type: "text/plain" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+
+      a.href = url;
+      a.download = "promptforger-francis-bacon-ai-tutor-prompt.txt";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+
+      document.getElementById("status").textContent = "Prompt downloaded.";
+    }
+  </script>
+</body>
+</html>
